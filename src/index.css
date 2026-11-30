@@ -92,7 +92,9 @@ body { margin: 0; min-height: 100vh; }
 }
 .btn-primary:hover { background: var(--pitch-dark); }
 .btn-primary:disabled { opacity: 0.6; cursor: wait; }
-.note { margin: 0; padding: 0.6rem; border-radius: 8px; background: #ecfccb; color: #3f6212; font-size: 0.9rem; }
+.feedback { margin: 0; padding: 0.7rem; border-radius: 8px; font-weight: 600; }
+.feedback-success { background: #ecfccb; color: #3f6212; }
+.feedback-error { background: #fee2e2; color: #991b1b; }
 h2 { color: var(--pitch-dark); border-left: 6px solid var(--lime); padding-left: 0.6rem; }
 
 /* States */

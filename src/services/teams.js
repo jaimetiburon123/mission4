@@ -1,4 +1,4 @@
-import { teamListSchema } from "../schemas/team";
+import { teamListSchema, teamSchema } from "../schemas/team";
 
 // The base URL comes from the .env file (only VITE_ variables reach the client)
 const API_URL = import.meta.env.VITE_API_URL;
@@ -12,4 +12,18 @@ export async function getTeams() {
   }
   // Validate what the server answers before trusting it
   return teamListSchema.parse(await response.json());
+}
+
+// POST: create a new team on the server
+export async function createTeam(newTeam) {
+  const response = await fetch(`${API_URL}/teams`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" }, // the body is JSON
+    body: JSON.stringify({ ...newTeam, paid: false }), // new teams have not paid yet
+  });
+  if (!response.ok) {
+    throw new Error(`The team could not be registered (HTTP ${response.status})`);
+  }
+  // The server answers with the created team (with its new id): we validate it too
+  return teamSchema.parse(await response.json());
 }

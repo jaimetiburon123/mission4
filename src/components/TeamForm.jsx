@@ -1,7 +1,8 @@
-import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { teamFormSchema, SHIRT_COLOURS, MATCH_DAYS } from "../schemas/team";
+import { createTeam } from "../services/teams";
 
 const DEFAULT_VALUES = {
   teamName: "",
@@ -16,22 +17,33 @@ const DEFAULT_VALUES = {
 };
 
 export default function TeamForm() {
-  const [lastChecked, setLastChecked] = useState(null);
+  const queryClient = useQueryClient();
 
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    reset,
+    formState: { errors },
   } = useForm({
     resolver: zodResolver(teamFormSchema), // Zod decides what is valid
     defaultValues: DEFAULT_VALUES,
   });
 
-  // Only runs when ALL the rules pass; receives the clean data
-  async function onSubmit(data) {
-    await new Promise((r) => setTimeout(r, 800)); // simulated wait (saving arrives in step 3)
-    console.log("Valid team:", data);
-    setLastChecked(data.teamName);
+  // useMutation: for operations that CHANGE data on the server (here, a POST)
+  const mutation = useMutation({
+    mutationFn: createTeam,
+    onSuccess: () => {
+      // Mark ["teams"] as stale -> TanStack Query fetches the list again on its own
+      queryClient.invalidateQueries({ queryKey: ["teams"] });
+      // Clear the form only when the server confirmed it (not right after mutate:
+      // if the request failed, the user would lose everything they typed)
+      reset();
+    },
+  });
+
+  // handleSubmit only calls this when ALL the Zod rules pass
+  function onSubmit(data) {
+    mutation.mutate(data);
   }
 
   return (
@@ -119,13 +131,18 @@ export default function TeamForm() {
         {errors.acceptsRules && <p className="error">{errors.acceptsRules.message}</p>}
       </div>
 
-      <button className="btn-primary" disabled={isSubmitting}>
-        {isSubmitting ? "Checking…" : "Register team"}
+      <button className="btn-primary" disabled={mutation.isPending}>
+        {mutation.isPending ? "Registering…" : "Register team"}
       </button>
 
-      {lastChecked && (
-        <p className="note">
-          ✔ “{lastChecked}” passed every rule (look at the console). Saving it comes in step 3.
+      {mutation.isError && (
+        <p className="feedback feedback-error" role="alert">
+          {mutation.error.message}
+        </p>
+      )}
+      {mutation.isSuccess && (
+        <p className="feedback feedback-success" role="status">
+          Team “{mutation.data.teamName}” registered! ⚽
         </p>
       )}
     </form>

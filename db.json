@@ -7,7 +7,10 @@
       "email": "hugo@example.com",
       "players": 7,
       "shirtColour": "white",
-      "matchDays": ["saturday", "sunday"],
+      "matchDays": [
+        "saturday",
+        "sunday"
+      ],
       "level": "competitive",
       "phone": "612345678",
       "paid": true
@@ -19,7 +22,9 @@
       "email": "lucia@example.com",
       "players": 6,
       "shirtColour": "blue",
-      "matchDays": ["friday"],
+      "matchDays": [
+        "friday"
+      ],
       "level": "casual",
       "phone": "",
       "paid": false
@@ -31,9 +36,26 @@
       "email": "mario@example.com",
       "players": 5,
       "shirtColour": "black",
-      "matchDays": ["sunday"],
+      "matchDays": [
+        "sunday"
+      ],
       "level": "casual",
       "phone": "",
+      "paid": false
+    },
+    {
+      "id": "d117",
+      "teamName": "jaime",
+      "captain": "jaime",
+      "email": "jaimemm2006@outlook.es",
+      "players": 5,
+      "shirtColour": "black",
+      "matchDays": [
+        "saturday"
+      ],
+      "level": "casual",
+      "phone": "660630942",
+      "acceptsRules": true,
       "paid": false
     }
   ]
