@@ -1,3 +1,4 @@
+import TeamForm from "./components/TeamForm";
 import TeamList from "./components/TeamList";
 
 export default function App() {
@@ -14,6 +15,11 @@ export default function App() {
       </header>
 
       <main className="layout">
+        <section aria-labelledby="form-title" className="panel">
+          <h2 id="form-title">Register your team</h2>
+          <TeamForm />
+        </section>
+
         <section aria-labelledby="teams-title">
           <h2 id="teams-title">Registered teams</h2>
           <TeamList />

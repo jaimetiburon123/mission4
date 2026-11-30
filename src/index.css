@@ -47,7 +47,52 @@ body { margin: 0; min-height: 100vh; }
 .logo-s { color: var(--lime); }
 .tagline { margin: 0.5rem 0 0; opacity: 0.9; }
 
-.layout { max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; }
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  display: grid;
+  grid-template-columns: minmax(300px, 420px) 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+@media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+
+/* Form */
+.panel { background: var(--card); border-radius: 14px; padding: 0.5rem 1.25rem 1.25rem; box-shadow: 0 2px 8px rgb(0 0 0 / 0.08); }
+.team-form { display: flex; flex-direction: column; gap: 0.9rem; }
+.field { display: flex; flex-direction: column; gap: 0.3rem; border: none; padding: 0; margin: 0; min-width: 0; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.field > label, legend { font-weight: 600; color: var(--pitch-dark); }
+.field input:not([type="checkbox"], [type="radio"]), .field select {
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+  border: 2px solid #cfd8d1;
+  border-radius: 8px;
+  background: #fbfdfb;
+  text-transform: none;
+}
+.field select { text-transform: capitalize; }
+.field input:focus, .field select:focus { outline: 3px solid var(--lime); border-color: var(--pitch); }
+.options { display: flex; gap: 1rem; flex-wrap: wrap; }
+.option { display: flex; align-items: center; gap: 0.35rem; text-transform: capitalize; cursor: pointer; }
+.option-plain { text-transform: none; }
+.option input { accent-color: var(--pitch); width: 1.1rem; height: 1.1rem; }
+.error { margin: 0; color: #b42318; font-size: 0.85rem; font-weight: 600; }
+.error::before { content: "⚠ "; }
+.btn-primary {
+  font: inherit;
+  font-weight: 800;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--pitch);
+  color: var(--chalk);
+  cursor: pointer;
+}
+.btn-primary:hover { background: var(--pitch-dark); }
+.btn-primary:disabled { opacity: 0.6; cursor: wait; }
+.note { margin: 0; padding: 0.6rem; border-radius: 8px; background: #ecfccb; color: #3f6212; font-size: 0.9rem; }
 h2 { color: var(--pitch-dark); border-left: 6px solid var(--lime); padding-left: 0.6rem; }
 
 /* States */
