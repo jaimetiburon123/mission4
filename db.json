@@ -1,0 +1,40 @@
+{
+  "teams": [
+    {
+      "id": "1",
+      "teamName": "Galacticos FC",
+      "captain": "Hugo Martín",
+      "email": "hugo@example.com",
+      "players": 7,
+      "shirtColour": "white",
+      "matchDays": ["saturday", "sunday"],
+      "level": "competitive",
+      "phone": "612345678",
+      "paid": true
+    },
+    {
+      "id": "2",
+      "teamName": "Los Cracks",
+      "captain": "Lucía Pérez",
+      "email": "lucia@example.com",
+      "players": 6,
+      "shirtColour": "blue",
+      "matchDays": ["friday"],
+      "level": "casual",
+      "phone": "",
+      "paid": false
+    },
+    {
+      "id": "3",
+      "teamName": "Pista Kings",
+      "captain": "Mario Ruiz",
+      "email": "mario@example.com",
+      "players": 5,
+      "shirtColour": "black",
+      "matchDays": ["sunday"],
+      "level": "casual",
+      "phone": "",
+      "paid": false
+    }
+  ]
+}
