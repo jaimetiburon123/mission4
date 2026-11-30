@@ -27,3 +27,24 @@ export async function createTeam(newTeam) {
   // The server answers with the created team (with its new id): we validate it too
   return teamSchema.parse(await response.json());
 }
+
+// PATCH: change only one part of a team (here, mark it as paid)
+export async function markTeamAsPaid(id) {
+  const response = await fetch(`${API_URL}/teams/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ paid: true }),
+  });
+  if (!response.ok) {
+    throw new Error(`The payment could not be saved (HTTP ${response.status})`);
+  }
+  return teamSchema.parse(await response.json());
+}
+
+// DELETE: remove a team from the server
+export async function deleteTeam(id) {
+  const response = await fetch(`${API_URL}/teams/${id}`, { method: "DELETE" });
+  if (!response.ok) {
+    throw new Error(`The team could not be deleted (HTTP ${response.status})`);
+  }
+}

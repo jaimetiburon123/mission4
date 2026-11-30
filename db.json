@@ -42,21 +42,6 @@
       "level": "casual",
       "phone": "",
       "paid": false
-    },
-    {
-      "id": "d117",
-      "teamName": "jaime",
-      "captain": "jaime",
-      "email": "jaimemm2006@outlook.es",
-      "players": 5,
-      "shirtColour": "black",
-      "matchDays": [
-        "saturday"
-      ],
-      "level": "casual",
-      "phone": "660630942",
-      "acceptsRules": true,
-      "paid": false
     }
   ]
 }

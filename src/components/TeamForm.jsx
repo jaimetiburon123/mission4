@@ -16,6 +16,12 @@ const DEFAULT_VALUES = {
   acceptsRules: false,
 };
 
+// Visual order of the fields: used to focus the FIRST one with an error
+const FIELD_ORDER = [
+  "teamName", "captain", "email", "players", "shirtColour",
+  "matchDays", "level", "phone", "acceptsRules",
+];
+
 export default function TeamForm() {
   const queryClient = useQueryClient();
 
@@ -23,6 +29,7 @@ export default function TeamForm() {
     register,
     handleSubmit,
     reset,
+    setFocus,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(teamFormSchema), // Zod decides what is valid
@@ -46,18 +53,40 @@ export default function TeamForm() {
     mutation.mutate(data);
   }
 
+  // Called by handleSubmit when there ARE errors: take the focus to the first wrong field
+  function onInvalid(fieldErrors) {
+    const firstWrong = FIELD_ORDER.find((name) => fieldErrors[name]);
+    if (firstWrong) setFocus(firstWrong);
+  }
+
+  // Accessibility props for a field: marks it invalid and links it to its error message
+  function a11y(name) {
+    return {
+      "aria-invalid": errors[name] ? "true" : "false",
+      "aria-describedby": errors[name] ? `error-${name}` : undefined,
+    };
+  }
+
   return (
-    <form className="team-form" onSubmit={handleSubmit(onSubmit)} noValidate>
+    <form className="team-form" onSubmit={handleSubmit(onSubmit, onInvalid)} noValidate>
       <div className="field">
         <label htmlFor="teamName">Team name</label>
-        <input id="teamName" {...register("teamName")} />
-        {errors.teamName && <p className="error">{errors.teamName.message}</p>}
+        <input id="teamName" {...register("teamName")} {...a11y("teamName")} />
+        {errors.teamName && (
+          <p id="error-teamName" className="error" role="alert">
+            {errors.teamName.message}
+          </p>
+        )}
       </div>
 
       <div className="field">
         <label htmlFor="captain">Captain</label>
-        <input id="captain" autoComplete="name" {...register("captain")} />
-        {errors.captain && <p className="error">{errors.captain.message}</p>}
+        <input id="captain" autoComplete="name" {...register("captain")} {...a11y("captain")} />
+        {errors.captain && (
+          <p id="error-captain" className="error" role="alert">
+            {errors.captain.message}
+          </p>
+        )}
       </div>
 
       <div className="field">
@@ -67,21 +96,29 @@ export default function TeamForm() {
           type="email"
           autoComplete="email"
           placeholder="captain@example.com"
-          {...register("email")}
+          {...register("email")} {...a11y("email")}
         />
-        {errors.email && <p className="error">{errors.email.message}</p>}
+        {errors.email && (
+          <p id="error-email" className="error" role="alert">
+            {errors.email.message}
+          </p>
+        )}
       </div>
 
       <div className="field-row">
         <div className="field">
           <label htmlFor="players">Players</label>
-          <input id="players" type="number" min="5" max="10" {...register("players")} />
-          {errors.players && <p className="error">{errors.players.message}</p>}
+          <input id="players" type="number" min="5" max="10" {...register("players")} {...a11y("players")} />
+          {errors.players && (
+          <p id="error-players" className="error" role="alert">
+            {errors.players.message}
+          </p>
+        )}
         </div>
 
         <div className="field">
           <label htmlFor="shirtColour">Shirt colour</label>
-          <select id="shirtColour" {...register("shirtColour")}>
+          <select id="shirtColour" {...register("shirtColour")} {...a11y("shirtColour")}>
             <option value="">Choose…</option>
             {SHIRT_COLOURS.map((colour) => (
               <option key={colour} value={colour}>
@@ -89,11 +126,15 @@ export default function TeamForm() {
               </option>
             ))}
           </select>
-          {errors.shirtColour && <p className="error">{errors.shirtColour.message}</p>}
+          {errors.shirtColour && (
+          <p id="error-shirtColour" className="error" role="alert">
+            {errors.shirtColour.message}
+          </p>
+        )}
         </div>
       </div>
 
-      <fieldset className="field">
+      <fieldset className="field" aria-describedby={errors.matchDays ? "error-matchDays" : undefined}>
         <legend>Match days</legend>
         <div className="options">
           {MATCH_DAYS.map((day) => (
@@ -102,10 +143,14 @@ export default function TeamForm() {
             </label>
           ))}
         </div>
-        {errors.matchDays && <p className="error">{errors.matchDays.message}</p>}
+        {errors.matchDays && (
+          <p id="error-matchDays" className="error" role="alert">
+            {errors.matchDays.message}
+          </p>
+        )}
       </fieldset>
 
-      <fieldset className="field">
+      <fieldset className="field" aria-describedby={errors.level ? "error-level" : undefined}>
         <legend>Level</legend>
         <div className="options">
           <label className="option">
@@ -115,20 +160,32 @@ export default function TeamForm() {
             <input type="radio" value="competitive" {...register("level")} /> Competitive
           </label>
         </div>
-        {errors.level && <p className="error">{errors.level.message}</p>}
+        {errors.level && (
+          <p id="error-level" className="error" role="alert">
+            {errors.level.message}
+          </p>
+        )}
       </fieldset>
 
       <div className="field">
         <label htmlFor="phone">Phone (required for competitive teams)</label>
-        <input id="phone" type="tel" autoComplete="tel" placeholder="612345678" {...register("phone")} />
-        {errors.phone && <p className="error">{errors.phone.message}</p>}
+        <input id="phone" type="tel" autoComplete="tel" placeholder="612345678" {...register("phone")} {...a11y("phone")} />
+        {errors.phone && (
+          <p id="error-phone" className="error" role="alert">
+            {errors.phone.message}
+          </p>
+        )}
       </div>
 
       <div className="field">
         <label className="option option-plain">
-          <input type="checkbox" {...register("acceptsRules")} /> I accept the league rules
+          <input type="checkbox" {...register("acceptsRules")} {...a11y("acceptsRules")} /> I accept the league rules
         </label>
-        {errors.acceptsRules && <p className="error">{errors.acceptsRules.message}</p>}
+        {errors.acceptsRules && (
+          <p id="error-acceptsRules" className="error" role="alert">
+            {errors.acceptsRules.message}
+          </p>
+        )}
       </div>
 
       <button className="btn-primary" disabled={mutation.isPending}>
