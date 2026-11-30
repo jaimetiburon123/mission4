@@ -15,12 +15,14 @@ export const teamSchema = z.object({
   paid: z.boolean(),
 });
 
-export const teamListSchema = z.array(teamSchema);
 
 // ---------------------------------------------------------------
 // Form schema: the single source of truth for the registration form.
 // Every rule and every error message lives here, not in the components.
 // ---------------------------------------------------------------
+// Maximum number of teams the league accepts
+export const LEAGUE_SIZE = 8;
+
 export const SHIRT_COLOURS = ["white", "black", "red", "blue", "green", "yellow"];
 export const MATCH_DAYS = ["friday", "saturday", "sunday"];
 export const LEVELS = ["casual", "competitive"];

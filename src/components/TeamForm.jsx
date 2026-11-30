@@ -1,8 +1,8 @@
 import { useForm } from "react-hook-form";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { teamFormSchema, SHIRT_COLOURS, MATCH_DAYS } from "../schemas/team";
-import { createTeam } from "../services/teams";
+import { teamFormSchema, SHIRT_COLOURS, MATCH_DAYS, LEAGUE_SIZE } from "../schemas/team";
+import { createTeam, teamsQuery } from "../services/teams";
 
 const DEFAULT_VALUES = {
   teamName: "",
@@ -24,6 +24,9 @@ const FIELD_ORDER = [
 
 export default function TeamForm() {
   const queryClient = useQueryClient();
+  // Same key as the list -> no extra request (dedupe), just the shared cache
+  const { data } = useQuery(teamsQuery);
+  const leagueFull = (data?.teams.length ?? 0) >= LEAGUE_SIZE;
 
   const {
     register,
@@ -188,7 +191,13 @@ export default function TeamForm() {
         )}
       </div>
 
-      <button className="btn-primary" disabled={mutation.isPending}>
+      {leagueFull && (
+        <p className="full-notice" role="status">
+          The league is full ({LEAGUE_SIZE} teams). Registrations are closed.
+        </p>
+      )}
+
+      <button className="btn-primary" disabled={mutation.isPending || leagueFull}>
         {mutation.isPending ? "Registering…" : "Register team"}
       </button>
 

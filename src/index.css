@@ -183,3 +183,30 @@ h2 { color: var(--pitch-dark); border-left: 6px solid var(--lime); padding-left:
 .confirm span { font-weight: 700; color: #991b1b; font-size: 0.85rem; }
 .btn-delete-strong { background: #d92d20; color: #fff; }
 .btn-delete-strong:hover:not(:disabled) { background: #b42318; }
+
+/* League counter */
+.league-meter { background: var(--card); border-radius: 12px; padding: 0.8rem 1rem; box-shadow: 0 2px 8px rgb(0 0 0 / 0.08); }
+.league-meter p { margin: 0 0 0.4rem; }
+.league-meter progress { width: 100%; height: 12px; accent-color: var(--pitch); }
+
+/* Filters */
+.filters { display: flex; gap: 0.5rem; align-items: center; margin: 1rem 0 0.2rem; flex-wrap: wrap; }
+.filter-btn {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 2px solid var(--pitch);
+  background: var(--card);
+  color: var(--pitch-dark);
+  cursor: pointer;
+}
+.filter-btn.active { background: var(--pitch); color: var(--chalk); }
+
+/* Corrupt data warning (bonus) */
+.corrupt-box { margin-top: 1rem; padding: 0.8rem 1rem; border-radius: 12px; background: #fef9c3; border: 2px solid #facc15; color: #713f12; }
+.corrupt-box p { margin: 0; }
+.corrupt-box ul { margin: 0.4rem 0 0; padding-left: 1.2rem; font-size: 0.9rem; }
+
+/* League full */
+.full-notice { margin: 0; padding: 0.7rem; border-radius: 8px; background: #fef3c7; color: #92400e; font-weight: 700; }

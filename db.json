@@ -42,6 +42,35 @@
       "level": "casual",
       "phone": "",
       "paid": false
+    },
+    {
+      "id": "dd9e",
+      "teamName": "Rayo Vallekickers",
+      "captain": "Sof�a Navarro",
+      "email": "sofia@example.com",
+      "players": 8,
+      "shirtColour": "red",
+      "matchDays": [
+        "friday",
+        "saturday"
+      ],
+      "level": "competitive",
+      "phone": "634987123",
+      "paid": true
+    },
+    {
+      "id": "c78b",
+      "teamName": "Banana Strikers",
+      "captain": "Diego Alonso",
+      "email": "diego@example.com",
+      "players": 6,
+      "shirtColour": "yellow",
+      "matchDays": [
+        "sunday"
+      ],
+      "level": "casual",
+      "phone": "",
+      "paid": false
     }
   ]
 }

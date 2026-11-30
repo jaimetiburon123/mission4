@@ -1,4 +1,4 @@
-import { teamListSchema, teamSchema } from "../schemas/team";
+import { teamSchema } from "../schemas/team";
 
 // The base URL comes from the .env file (only VITE_ variables reach the client)
 const API_URL = import.meta.env.VITE_API_URL;
@@ -10,9 +10,40 @@ export async function getTeams() {
   if (!response.ok) {
     throw new Error(`Could not load the teams (HTTP ${response.status})`);
   }
-  // Validate what the server answers before trusting it
-  return teamListSchema.parse(await response.json());
+  const raw = await response.json();
+  if (!Array.isArray(raw)) {
+    throw new Error("The server did not send a list of teams");
+  }
+
+  // BONUS: validate EACH team with safeParse. Unlike parse, it does not throw:
+  // it returns { success, data, error }, so one corrupt team does not break the whole list.
+  const teams = [];
+  const corrupt = [];
+  for (const item of raw) {
+    const result = teamSchema.safeParse(item);
+    if (result.success) {
+      teams.push(result.data);
+    } else {
+      corrupt.push({
+        name: typeof item?.teamName === "string" ? item.teamName : `id ${item?.id ?? "?"}`,
+        problems: result.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`),
+      });
+    }
+  }
+  return { teams, corrupt };
 }
+
+// Shared query settings: the list AND the form use the same key ["teams"],
+// so TanStack Query makes ONE request for both (dedupe) and shares the cache.
+export const teamsQuery = {
+  queryKey: ["teams"],
+  queryFn: getTeams,
+  // staleTime: for 30 s the list counts as "fresh" and is not requested again
+  // (e.g. when coming back to the tab). Teams do not sign up every second, so
+  // asking the server constantly (default 0) is wasted requests. It does NOT delay
+  // our own changes: invalidateQueries after a POST/PATCH/DELETE refetches at once.
+  staleTime: 30_000,
+};
 
 // POST: create a new team on the server
 export async function createTeam(newTeam) {
